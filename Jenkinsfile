@@ -32,5 +32,10 @@ pipeline{
                 bat "./gradlew jacocoTestCoverageVerification"
             }
         }
+        stage("Static Code Analysis") {
+                    steps {
+                        bat "./gradlew checkstyleMain"
+                    }
+                }
     }
 }
