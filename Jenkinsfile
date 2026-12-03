@@ -33,9 +33,15 @@ pipeline{
             }
         }
         stage("Static Code Analysis") {
-                    steps {
-                        bat "./gradlew checkstyleMain"
-                    }
-                }
+            steps {
+                bat "./gradlew checkstyleMain"
+            }
+        }
     }
+    post {
+        always {
+            mail to: 'toluomoniyi9@gmail.com',
+                subject: "Completed Pipeline: ${currentBuild.fullDisplayName}",
+                body: "Your build completed, please check: ${env.BUILD_URL}"
+        }
 }
